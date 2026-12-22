@@ -1,8 +1,8 @@
 {
   "tracking_since": "2026-12-04",
-  "last_updated": "2026-12-21",
-  "stars": 636,
-  "forks": 125,
+  "last_updated": "2026-12-22",
+  "stars": 641,
+  "forks": 126,
   "daily_clones": {
     "2026-11-25": 513,
     "2026-11-26": 843,
@@ -28,7 +28,8 @@
     "2026-12-16": 173,
     "2026-12-17": 342,
     "2026-12-18": 211,
-    "2026-12-19": 582
+    "2026-12-19": 582,
+    "2026-12-20": 104
   },
   "daily_clone_uniques": {
     "2026-11-25": 14,
@@ -55,7 +56,8 @@
     "2026-12-16": 79,
     "2026-12-17": 65,
     "2026-12-18": 87,
-    "2026-12-19": 60
+    "2026-12-19": 60,
+    "2026-12-20": 42
   },
   "daily_views": {
     "2026-11-25": 129,
@@ -82,7 +84,8 @@
     "2026-12-16": 939,
     "2026-12-17": 543,
     "2026-12-18": 388,
-    "2026-12-19": 306
+    "2026-12-19": 306,
+    "2026-12-20": 263
   },
   "daily_view_uniques": {
     "2026-11-25": 2,
@@ -109,16 +112,17 @@
     "2026-12-16": 636,
     "2026-12-17": 335,
     "2026-12-18": 214,
-    "2026-12-19": 144
+    "2026-12-19": 144,
+    "2026-12-20": 118
   },
   "referrers": {
     "github.com": {
-      "count": 380,
-      "uniques": 179
+      "count": 398,
+      "uniques": 192
     },
     "Google": {
-      "count": 277,
-      "uniques": 153
+      "count": 306,
+      "uniques": 160
     },
     "operation-phantom32-protocol.pages.dev": {
       "count": 1,
@@ -129,24 +133,24 @@
       "uniques": 41
     },
     "com.reddit.frontpage": {
-      "count": 1472,
-      "uniques": 1242
+      "count": 1482,
+      "uniques": 1251
     },
     "old.reddit.com": {
       "count": 3,
       "uniques": 2
     },
     "mehaanm.github.io": {
-      "count": 74,
-      "uniques": 43
+      "count": 79,
+      "uniques": 46
     },
     "teams.public.onecdn.static.microsoft": {
       "count": 5,
       "uniques": 4
     },
     "Bing": {
-      "count": 18,
-      "uniques": 9
+      "count": 19,
+      "uniques": 10
     },
     "DuckDuckGo": {
       "count": 5,
@@ -161,22 +165,22 @@
       "uniques": 11
     },
     "t.co": {
-      "count": 853,
-      "uniques": 775
+      "count": 860,
+      "uniques": 781
     },
     "search.brave.com": {
-      "count": 8,
-      "uniques": 8
+      "count": 9,
+      "uniques": 9
     },
     "phantom32.beacon.host": {
-      "count": 44,
-      "uniques": 37
+      "count": 46,
+      "uniques": 38
     }
   },
   "paths": {
     "/MehaanM/Operation-Phantom32": {
-      "count": 8289,
-      "uniques": 5486
+      "count": 8429,
+      "uniques": 5552
     },
     "/MehaanM/Operation-Phantom32_Protocol": {
       "count": 49,
@@ -227,39 +231,39 @@
       "uniques": 98
     },
     "/MehaanM/Operation-Phantom32/tree/main": {
-      "count": 88,
-      "uniques": 59
+      "count": 95,
+      "uniques": 64
     },
     "/MehaanM/Operation-Phantom32/issues": {
-      "count": 99,
-      "uniques": 61
+      "count": 112,
+      "uniques": 67
     },
     "/MehaanM/Operation-Phantom32/tree/main/docs": {
-      "count": 68,
-      "uniques": 55
+      "count": 69,
+      "uniques": 56
     },
     "/MehaanM/Operation-Phantom32/blob/main/docs/installation.md": {
-      "count": 63,
-      "uniques": 39
+      "count": 68,
+      "uniques": 42
     },
     "/MehaanM/Operation-Phantom32/blob/main/README.md": {
-      "count": 81,
-      "uniques": 64
+      "count": 84,
+      "uniques": 67
     },
     "/MehaanM/Operation-Phantom32/fork": {
       "count": 67,
       "uniques": 57
     },
     "/MehaanM/Operation-Phantom32/pulls": {
-      "count": 54,
-      "uniques": 34
+      "count": 55,
+      "uniques": 35
     },
     "/MehaanM/Operation-Phantom32/releases/tag/v3.7.0": {
       "count": 68,
       "uniques": 45
     }
   },
-  "downloads": 8420,
+  "downloads": 8492,
   "download_history": {
     "v3.4.0": 4126,
     "v3.3.0": 463,
@@ -267,13 +271,13 @@
     "v3.6.0": 1006,
     "v3.7.0": 1085,
     "v3.8.0": 1080,
-    "v3.9.0": 371
+    "v3.9.0": 443
   },
   "totals": {
-    "clones": 8036,
-    "unique_clones": 1292,
-    "views": 10850,
-    "unique_views": 6165,
-    "days_tracked": 25
+    "clones": 8140,
+    "unique_clones": 1334,
+    "views": 11113,
+    "unique_views": 6283,
+    "days_tracked": 26
   }
 }
