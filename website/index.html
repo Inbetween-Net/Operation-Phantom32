@@ -6,11 +6,11 @@
 <title>Phantom32</title>
 <meta name="description" content="All-in-one ESP32 wireless security firmware. Over 80 tools — WiFi deauth, BLE attacks, AirTag scanning, skimmer detection, and more. Web dashboard on-device, flash from your browser.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
-<!-- esp-web-tools loads from unpkg as an ES module. No Subresource Integrity hash
-     here on purpose: unpkg's ?module transform output is not byte-stable, so a
-     pinned integrity hash eventually stops matching and the browser blocks the
-     script, which silently kills every Flash button. Pin the version instead. -->
-<script type="module" src="https://unpkg.com/esp-web-tools@10.0.1/dist/web/install-button.js?module"></script>
+<!-- esp-web-tools is self-hosted (see vendor/README.md). It used to load from a
+     CDN, but a pinned integrity hash there drifted out of sync with what the CDN
+     served and the browser blocked the script, which silently killed every Flash
+     button. Serving our own bundle removes the runtime CDN dependency entirely. -->
+<script type="module" src="vendor/esp-web-tools-10.0.1.js"></script>
 <style>
 :root {
   /* GitHub dark palette — matches firmware WebUI */
