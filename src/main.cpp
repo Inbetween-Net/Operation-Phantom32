@@ -1437,9 +1437,13 @@ void loop() {
   if (g_menu.initialized)
     g_menu.tick();
 
-  // Run active tool loops
+  // Run tool loops: passive tools run continuously; a non-passive tool runs only while it
+  // is the active (started) tool. Previously every tool's loop ran unconditionally, so a
+  // loop that forgot to self-gate could transmit from boot.
   for (int i = 0; i < g_tool_count; i++) {
-    if (g_tools[i].loop)
+    if (!g_tools[i].loop)
+      continue;
+    if (g_tools[i].passive || (g_active && strcmp(g_active, g_tools[i].slug) == 0))
       g_tools[i].loop();
   }
 

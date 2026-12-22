@@ -403,6 +403,10 @@ static void bleStop() {
 
 static String g_bleMode = "apple";
 static uint32_t g_bleTick = 0;
+// The main loop calls every registered tool's loop() each iteration, so this flag keeps
+// blespam_loop idle until the tool is explicitly started. Without it, BLE spam transmitted
+// from boot, which is what made nearby phones show AirPods/Beats pairing popups.
+static bool g_bleRunning = false;
 
 bool blespam_start(const String &q) {
   int i;
@@ -413,10 +417,13 @@ bool blespam_start(const String &q) {
   }
   g_bleMode = mo.length() ? mo : "apple";
   g_bleTick = 0;
+  g_bleRunning = true;
   return true;
 }
 
 void blespam_loop() {
+  if (!g_bleRunning)
+    return;  // not started: the main loop calls every tool's loop(), so gate here
   static uint32_t last = 0;
   uint32_t now = millis();
   if (now - last < 200)
@@ -459,6 +466,7 @@ void blespam_loop() {
 }
 
 void blespam_stop() {
+  g_bleRunning = false;
   bleStop();
 }
 
