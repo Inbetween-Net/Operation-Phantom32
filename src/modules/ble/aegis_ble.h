@@ -55,10 +55,14 @@ class AegisBleCB : public NimBLEAdvertisedDeviceCallbacks {
     std::string nm = ad->getName();
     if (!nm.empty())
       strncpy(d->name, nm.c_str(), 23);
-    // Find My / AirTag: Apple company 0x004C, Find My offline-finding type 0x12
+    // Find My / AirTag unwanted-tracker detection (Apple company 0x004C, offline-finding
+    // type 0x12). Only a tracker SEPARATED from its owner is a stalking risk, and those
+    // advertise the full 25-byte offline-finding payload (length byte 0x19). An owner-present
+    // device, including your own phone, sends the short "nearby" form (length 0x02), so it is
+    // ignored here and no longer inflates the tracker count.
     std::string md = ad->getManufacturerData();
-    if (md.size() >= 3 && (uint8_t)md[0] == 0x4C && (uint8_t)md[1] == 0x00 &&
-        (uint8_t)md[2] == 0x12)
+    if (md.size() >= 29 && (uint8_t)md[0] == 0x4C && (uint8_t)md[1] == 0x00 &&
+        (uint8_t)md[2] == 0x12 && (uint8_t)md[3] == 0x19)
       d->tracker = true;
   }
 };
