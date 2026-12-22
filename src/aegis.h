@@ -382,6 +382,8 @@ uint32_t fnvHash(const char *s, int n) {
   return h;
 }
 void aegisSniff(void *buf, wifi_promiscuous_pkt_type_t type) {
+  if (!buf)
+    return;
   const wifi_promiscuous_pkt_t *p = (const wifi_promiscuous_pkt_t *)buf;
   const uint8_t *pl = p->payload;
   int len = p->rx_ctrl.sig_len;
@@ -405,6 +407,8 @@ void aegisSniff(void *buf, wifi_promiscuous_pkt_type_t type) {
   }
   if (type != WIFI_PKT_MGMT)
     return;
+  if (len < 24)
+    return;  // runt/malformed mgmt frame: header incomplete, address reads would go OOB
   int rssi = p->rx_ctrl.rssi;
   uint8_t ch = p->rx_ctrl.channel;
   if (ch >= 1 && ch <= 14)
