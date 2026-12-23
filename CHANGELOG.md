@@ -6,6 +6,32 @@ and this project uses [Semantic Versioning](https://semver.org/).
 
 ---
 
+## [3.10.0] - 2026-12-22
+
+### Added
+- Signed over-the-air (OTA) updates. The firmware can pull a new signed image
+  and stream it straight to flash, so updating no longer means re-flashing over
+  USB every time.
+- Live network map on the `/topology` dashboard view, showing access points and
+  the clients associated with them in real time.
+
+### Fixed
+- **BLE spam no longer transmits on boot.** The BLE spam tool's loop ran on
+  every main-loop pass whether or not the tool had been started, so a freshly
+  flashed board broadcast Apple pairing payloads continuously and made nearby
+  phones pop up AirPods/Beats pairing prompts. It now stays idle until the tool
+  is explicitly started, and the tool dispatcher only runs the active tool and
+  passive tools.
+- The passive IDS no longer reads past the end of a runt or malformed 802.11
+  management frame. Frames shorter than a full header are dropped before any
+  address is read.
+- The Find My / AirTag detector only flags a tracker that is separated from its
+  owner, so a nearby phone or an owner-present device is no longer counted as an
+  unwanted tracker.
+- The browser flasher is fully self-hosted. esp-web-tools and the web fonts are
+  served from the project's own origin instead of a CDN, which fixes the stale
+  integrity hash that had been silently blocking the Flash button.
+
 ## [3.9.0] - 2026-12-19
 
 ### Added

@@ -277,7 +277,7 @@ struct MenuSystem {
 
   void drawSettings() {
     drawHeader("Settings");
-    g_display.drawString(2, 12, "Version: 3.9.0");
+    g_display.drawString(2, 12, "Version: 3.10.0");
 
     char buf[22];
     snprintf(buf, sizeof(buf), "Flash: %luMB",
