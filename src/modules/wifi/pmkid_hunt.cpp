@@ -28,6 +28,8 @@ static void ph_sniff(void *buf, wifi_promiscuous_pkt_type_t type) {
   const uint8_t *pl = p->payload;
   int len = p->rx_ctrl.sig_len;
   pcapWrite(pl, len);
+  if (len < 24)
+    return;  // runt/malformed frame: header reads below would go out of bounds
   if ((pl[0] & 0x0C) != 0x08)
     return;  // only data frames
   int off = 24;
@@ -40,8 +42,10 @@ static void ph_sniff(void *buf, wifi_promiscuous_pkt_type_t type) {
   if (pl[off] != 0xAA || pl[off + 1] != 0xAA || pl[off + 6] != 0x88 || pl[off + 7] != 0x8E)
     return;
   ph_eapol_m1++;
-  // Check EAPOL-Key M1: type=3, key descriptor, key info bit 3 (Install) clear, bit 7 (Ack) set
-  if (pl[off + 8] == 1 && pl[off + 9] == 3) {
+  // Check EAPOL-Key M1: type=3, key descriptor, key info bit 3 (Install) clear, bit 7 (Ack) set.
+  // The key-info field sits at off+13..off+14, four bytes past the SNAP/EAPOL guard above, so it
+  // needs its own bounds check before the read.
+  if (pl[off + 8] == 1 && pl[off + 9] == 3 && off + 15 <= len) {
     uint16_t keyinfo = ((uint16_t)pl[off + 13] << 8) | pl[off + 14];
     if ((keyinfo & 0x0088) == 0x0088)
       ph_got_pmkid = true;  // ACK set, MIC clear = M1

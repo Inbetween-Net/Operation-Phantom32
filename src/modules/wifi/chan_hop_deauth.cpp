@@ -26,6 +26,8 @@ static void chd_sniff(void *buf, wifi_promiscuous_pkt_type_t type) {
     return;
   const wifi_promiscuous_pkt_t *p = (const wifi_promiscuous_pkt_t *)buf;
   const uint8_t *pl = p->payload;
+  if (p->rx_ctrl.sig_len < 24)
+    return;  // runt/malformed mgmt frame: the subtype and BSSID reads below would go out of bounds
   if (pl[0] != 0x80)
     return;  // only beacons
   const uint8_t *bssid = pl + 16;

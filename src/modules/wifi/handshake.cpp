@@ -20,6 +20,8 @@ static void hs_sniff(void *buf, wifi_promiscuous_pkt_type_t type) {
   const uint8_t *pl = p->payload;
   int len = p->rx_ctrl.sig_len;
   pcapWrite(pl, len);
+  if (len < 24)
+    return;  // runt/malformed frame: header reads below would go out of bounds
   // Only parse DATA frames (type=2, bits 2-3 of fc[0] == 0x08)
   if ((pl[0] & 0x0C) != 0x08)
     return;

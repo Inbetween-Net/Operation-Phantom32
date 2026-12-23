@@ -387,13 +387,16 @@ static void dt_rx(void *buf, wifi_promiscuous_pkt_type_t type) {
         const uint8_t *ie = f + 36;
         int rem = (int)len - 36;
         while (rem >= 2) {
-          if (ie[0] == 0 && ie[1] < 33) {
-            strncpy(a->ssid, (const char *)ie + 2, ie[1]);
-            a->ssid[ie[1]] = 0;
+          uint8_t elen = ie[1];
+          if (rem < 2 + elen)
+            break;  // IE claims more bytes than the captured frame holds
+          if (ie[0] == 0 && elen < 33) {
+            strncpy(a->ssid, (const char *)ie + 2, elen);
+            a->ssid[elen] = 0;
             break;
           }
-          rem -= 2 + ie[1];
-          ie += 2 + ie[1];
+          rem -= 2 + elen;
+          ie += 2 + elen;
         }
       }
     } else if (ft == 0x40) {  // probe request
@@ -405,7 +408,7 @@ static void dt_rx(void *buf, wifi_promiscuous_pkt_type_t type) {
         if (len >= 26) {
           const uint8_t *ie = f + 24;
           int rem = (int)len - 24;
-          if (rem >= 2 && ie[0] == 0 && ie[1] > 0 && ie[1] < 33) {
+          if (rem >= 2 && ie[0] == 0 && ie[1] > 0 && ie[1] < 33 && rem >= 2 + ie[1]) {
             char ssid[33];
             memcpy(ssid, ie + 2, ie[1]);
             ssid[ie[1]] = 0;

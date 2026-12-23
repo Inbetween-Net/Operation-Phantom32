@@ -38,10 +38,10 @@ static void prh_sniff(void *buf, wifi_promiscuous_pkt_type_t type) {
     return;
   const wifi_promiscuous_pkt_t *p = (const wifi_promiscuous_pkt_t *)buf;
   const uint8_t *pl = p->payload;
+  if (p->rx_ctrl.sig_len < 28)
+    return;  // too short for a probe request: guard before touching the frame body
   if (pl[0] != 0x40)
     return;  // probe request subtype 4
-  if (p->rx_ctrl.sig_len < 28)
-    return;
   const uint8_t *sta = pl + 10;
   uint8_t ie_id = pl[24];
   uint8_t ie_len = pl[25];
