@@ -1,8 +1,8 @@
 {
   "tracking_since": "2026-12-04",
-  "last_updated": "2026-12-22",
-  "stars": 641,
-  "forks": 126,
+  "last_updated": "2026-12-23",
+  "stars": 644,
+  "forks": 127,
   "daily_clones": {
     "2026-11-25": 513,
     "2026-11-26": 843,
@@ -29,7 +29,8 @@
     "2026-12-17": 342,
     "2026-12-18": 211,
     "2026-12-19": 582,
-    "2026-12-20": 104
+    "2026-12-20": 104,
+    "2026-12-21": 1612
   },
   "daily_clone_uniques": {
     "2026-11-25": 14,
@@ -57,7 +58,8 @@
     "2026-12-17": 65,
     "2026-12-18": 87,
     "2026-12-19": 60,
-    "2026-12-20": 42
+    "2026-12-20": 42,
+    "2026-12-21": 61
   },
   "daily_views": {
     "2026-11-25": 129,
@@ -85,7 +87,8 @@
     "2026-12-17": 543,
     "2026-12-18": 388,
     "2026-12-19": 306,
-    "2026-12-20": 263
+    "2026-12-20": 263,
+    "2026-12-21": 271
   },
   "daily_view_uniques": {
     "2026-11-25": 2,
@@ -113,44 +116,45 @@
     "2026-12-17": 335,
     "2026-12-18": 214,
     "2026-12-19": 144,
-    "2026-12-20": 118
+    "2026-12-20": 118,
+    "2026-12-21": 138
   },
   "referrers": {
     "github.com": {
-      "count": 398,
-      "uniques": 192
+      "count": 406,
+      "uniques": 200
     },
     "Google": {
-      "count": 306,
-      "uniques": 160
+      "count": 319,
+      "uniques": 164
     },
     "operation-phantom32-protocol.pages.dev": {
       "count": 1,
       "uniques": 1
     },
     "reddit.com": {
-      "count": 45,
-      "uniques": 41
+      "count": 46,
+      "uniques": 42
     },
     "com.reddit.frontpage": {
-      "count": 1482,
-      "uniques": 1251
+      "count": 1493,
+      "uniques": 1253
     },
     "old.reddit.com": {
       "count": 3,
       "uniques": 2
     },
     "mehaanm.github.io": {
-      "count": 79,
-      "uniques": 46
+      "count": 85,
+      "uniques": 50
     },
     "teams.public.onecdn.static.microsoft": {
       "count": 5,
       "uniques": 4
     },
     "Bing": {
-      "count": 19,
-      "uniques": 10
+      "count": 25,
+      "uniques": 12
     },
     "DuckDuckGo": {
       "count": 5,
@@ -161,26 +165,26 @@
       "uniques": 1
     },
     "upstar.dev": {
-      "count": 11,
-      "uniques": 11
+      "count": 14,
+      "uniques": 14
     },
     "t.co": {
-      "count": 860,
-      "uniques": 781
+      "count": 872,
+      "uniques": 789
     },
     "search.brave.com": {
-      "count": 9,
-      "uniques": 9
+      "count": 13,
+      "uniques": 12
     },
     "phantom32.beacon.host": {
-      "count": 46,
+      "count": 47,
       "uniques": 38
     }
   },
   "paths": {
     "/MehaanM/Operation-Phantom32": {
-      "count": 8429,
-      "uniques": 5552
+      "count": 8627,
+      "uniques": 5634
     },
     "/MehaanM/Operation-Phantom32_Protocol": {
       "count": 49,
@@ -231,28 +235,28 @@
       "uniques": 98
     },
     "/MehaanM/Operation-Phantom32/tree/main": {
-      "count": 95,
-      "uniques": 64
+      "count": 97,
+      "uniques": 66
     },
     "/MehaanM/Operation-Phantom32/issues": {
-      "count": 112,
-      "uniques": 67
+      "count": 114,
+      "uniques": 68
     },
     "/MehaanM/Operation-Phantom32/tree/main/docs": {
-      "count": 69,
-      "uniques": 56
+      "count": 71,
+      "uniques": 58
     },
     "/MehaanM/Operation-Phantom32/blob/main/docs/installation.md": {
-      "count": 68,
-      "uniques": 42
+      "count": 69,
+      "uniques": 43
     },
     "/MehaanM/Operation-Phantom32/blob/main/README.md": {
-      "count": 84,
-      "uniques": 67
+      "count": 87,
+      "uniques": 68
     },
     "/MehaanM/Operation-Phantom32/fork": {
-      "count": 67,
-      "uniques": 57
+      "count": 68,
+      "uniques": 58
     },
     "/MehaanM/Operation-Phantom32/pulls": {
       "count": 55,
@@ -261,9 +265,13 @@
     "/MehaanM/Operation-Phantom32/releases/tag/v3.7.0": {
       "count": 68,
       "uniques": 45
+    },
+    "/MehaanM/Operation-Phantom32/releases": {
+      "count": 55,
+      "uniques": 42
     }
   },
-  "downloads": 8492,
+  "downloads": 8928,
   "download_history": {
     "v3.4.0": 4126,
     "v3.3.0": 463,
@@ -271,13 +279,14 @@
     "v3.6.0": 1006,
     "v3.7.0": 1085,
     "v3.8.0": 1080,
-    "v3.9.0": 443
+    "v3.9.0": 774,
+    "v3.10.0": 105
   },
   "totals": {
-    "clones": 8140,
-    "unique_clones": 1334,
-    "views": 11113,
-    "unique_views": 6283,
-    "days_tracked": 26
+    "clones": 9752,
+    "unique_clones": 1395,
+    "views": 11384,
+    "unique_views": 6421,
+    "days_tracked": 27
   }
 }
